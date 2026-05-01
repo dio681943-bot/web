@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Dio Official • Mod APK Premium</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #0b0b14;
+      overflow-x: hidden;
+    }
+
+    .bg-photo {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('bg.png?auto=compress&cs=tinysrgb&w=1600') no-repeat center center/cover;
+      z-index: -2;
+    }
+    .bg-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(3px);
+      z-index: -1;
+    }
+
+    .main-content {
+      padding: 20px 18px 90px;
+      max-width: 1280px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-photo-section {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 40px;
+      padding: 20px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      border: 1px solid rgba(255, 200, 100, 0.3);
+    }
+    .avatar-frame {
+      background: linear-gradient(145deg, #ffaa44, #ff6a2e);
+      border-radius: 100px;
+      padding: 3px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .avatar-frame:hover {
+      transform: scale(1.02);
+      filter: brightness(1.05);
+    }
+    .avatar {
+      width: 85px;
+      height: 85px;
+      border-radius: 100px;
+      background: #2a2a3a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .info-dio h2 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #FFE6B0, #FFB347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .info-dio p { color: #ddd; font-weight: 500; }
+    .badge-official {
+      background: #ff8c42;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.7rem;
+      font-weight: bold;
+      color: #111;
+      margin-top: 8px;
+    }
+
+    .social-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin: 24px 0 20px;
+    }
+    .social-btn {
+      background: rgba(20, 20, 35, 0.8);
+      backdrop-filter: blur(8px);
+      padding: 10px 20px;
+      border-radius: 60px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      border: 1px solid rgba(255,255,200,0.2);
+      cursor: pointer;
+    }
+    .social-btn:hover {
+      transform: translateY(-3px);
+      background: #ff8c42;
+      color: #111;
+    }
+
+    .tab-panel { display: none; animation: fade 0.2s ease; }
+    .tab-panel.active-panel { display: block; }
+    @keyframes fade { from { opacity: 0; transform: translateY(6px);} to { opacity: 1; transform: translateY(0);} }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .app-card {
+      background: rgba(25, 25, 40, 0.85);
+      backdrop-filter: blur(12px);
+      border-radius: 28px;
+      padding: 18px;
+      transition: 0.2s;
+      border: 1px solid rgba(255, 200, 100, 0.25);
+      cursor: pointer;
+      text-decoration: none;
+      color: inherit;
+      display: block;
+    }
+    .app-card:hover {
+      transform: translateY(-5px);
+      background: rgba(45, 45, 65, 0.95);
+      border-color: #ffaa55;
+    }
+    .app-icon {
+      width: 55px;
+      height: 55px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 16px;
+      background: #1e1e2e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .app-icon img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .app-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .badge-new {
+      background: #ff3b4a;
+      font-size: 0.7rem;
+      padding: 2px 8px;
+      border-radius: 40px;
+      font-weight: 600;
+    }
+    .app-desc { color: #bcbcbc; font-size: 0.8rem; margin: 8px 0; }
+    .rating {
+      background: #2a2a3a;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #ffcd7e;
+      margin: 10px 0;
+    }
+    .app-meta {
+      display: flex;
+      justify-content: space-between;
+      border-top: 1px solid rgba(255,255,200,0.2);
+      padding-top: 12px;
+      margin-top: 6px;
+      font-size: 0.75rem;
+      color: #ccc;
+    }
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 28px 0 12px;
+      border-left: 5px solid #ffaa44;
+      padding-left: 18px;
+    }
+    .section-header h3 { color: white; font-size: 1.6rem; font-weight: 700; }
+
+    .demo-btn {
+      background: linear-gradient(95deg, #ff8c42, #ff6a2e);
+      border: none;
+      padding: 14px 24px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: white;
+      margin: 20px auto;
+      display: block;
+      width: fit-content;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+    .demo-btn:hover {
+      transform: scale(1.02);
+      background: #ffaa55;
+      color: #111;
+    }
+
+    .bottom-tab-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 10, 20, 0.95);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid rgba(255, 180, 80, 0.4);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 10px 20px 18px;
+      z-index: 100;
+    }
+    .tab-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      color: #aaa;
+      font-size: 0.7rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 6px 16px;
+      border-radius: 40px;
+      transition: 0.2s;
+    }
+    .tab-item i { font-size: 1.6rem; }
+    .tab-item.active-tab {
+      color: #ffaa44;
+      background: rgba(255, 170, 68, 0.15);
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      z-index: 200;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.2s;
+    }
+    .drawer-overlay.open {
+      visibility: visible;
+      opacity: 1;
+    }
+    .side-drawer {
+      position: fixed;
+      top: 0;
+      right: -80%;
+      width: 75%;
+      max-width: 360px;
+      height: 100%;
+      background: rgba(18, 18, 28, 0.98);
+      backdrop-filter: blur(20px);
+      z-index: 201;
+      box-shadow: -8px 0 30px rgba(0,0,0,0.5);
+      transition: right 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      border-left: 2px solid #ffaa44;
+    }
+    .side-drawer.open { right: 0; }
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #ffaa4466;
+      padding-bottom: 16px;
+      margin-bottom: 28px;
+    }
+    .drawer-header h3 { color: #ffcc88; font-size: 1.7rem; font-weight: 800; }
+    .close-drawer {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+    .drawer-menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .drawer-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255,255,200,0.05);
+      padding: 12px 18px;
+      border-radius: 60px;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+    .drawer-item i {
+      font-size: 1.6rem;
+      width: 32px;
+      color: #ffaa66;
+    }
+    .drawer-item:hover {
+      background: #ffaa44;
+      color: #111;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 0.7rem;
+      color: #ccc8;
+    }
+
+    .toast-notif {
+      position: fixed;
+      bottom: 80px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.9);
+      background: #1e1e2ecc;
+      backdrop-filter: blur(16px);
+      color: #ffdd99;
+      padding: 10px 24px;
+      border-radius: 60px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      z-index: 300;
+      opacity: 0;
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      border: 1px solid #ffaa66;
+      white-space: nowrap;
+    }
+    .toast-notif.show {
+      opacity: 1;
+      transform: translateX(-50%) scale(1);
+    }
+
+    /* Modal Welcome Glassmorphism iOS (tanpa gambar) */
+    .modal-popup {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(8px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      visibility: hidden;
+      opacity: 0;
+      transition: visibility 0.2s, opacity 0.3s ease;
+    }
+    .modal-popup.active {
+      visibility: visible;
+      opacity: 1;
+    }
+    .modal-content {
+      background: rgba(20, 20, 35, 0.75);
+      backdrop-filter: blur(20px);
+      width: 85%;
+      max-width: 340px;
+      border-radius: 48px;
+      padding: 32px 24px;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+      animation: bounceIn 0.4s cubic-bezier(0.34, 1.2, 0.64, 1);
+      position: relative;
+      color: white;
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      80% { transform: scale(1.02); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 20px;
+      font-size: 1.8rem;
+      color: #ccc;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+    .modal-close:hover { color: #ffaa44; }
+    .modal-title {
+      font-size: 1.9rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, #ffe6b0, #ffb347);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 16px;
+    }
+    .modal-text {
+      font-size: 1rem;
+      line-height: 1.4;
+      margin: 16px 0;
+      color: #f0f0f0;
+    }
+    .modal-btn {
+      background: #ff8c42;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 60px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-top: 16px;
+      color: #111;
+      transition: 0.2s;
+    }
+    .modal-btn:hover {
+      background: #ffaa55;
+      transform: scale(1.02);
+    }
+
+    @media (max-width: 550px) {
+      .social-btn span { display: none; }
+      .social-btn i { margin: 0; font-size: 1.5rem; }
+      .social-btn { padding: 10px 14px; }
+      .avatar { width: 65px; height: 65px; }
+      .info-dio h2 { font-size: 1.4rem; }
+      .side-drawer { width: 85%; }
+      .toast-notif { white-space: nowrap; font-size: 0.75rem; bottom: 90px; }
+      .modal-title { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-photo"></div>
+<div class="bg-overlay"></div>
+
+<div class="main-content">
+  <!-- Avatar Dio Official (bisa diganti PNG) -->
+  <div class="top-photo-section">
+    <div class="avatar-frame" id="avatarFrame">
+      <div class="avatar" id="avatarIcon">
+        <img src="logo.png" alt="Dio Avatar" onerror="this.src='https://ui-avatars.com/api/?background=ff8c42&color=fff&name=DIO&size=85'">
+      </div>
+    </div>
+    <div class="info-dio">
+      <h2>DIO OFFICIAL</h2>
+      <p></p>
+      <div class="badge-official"><i class="fas fa-check-circle"></i> Verified</div>
+    </div>
+  </div>
+
+  <!-- Sosial media (tanpa web resmi) -->
+  <div class="social-row">
+    <div class="social-btn" id="sosmedTiktok"><i class="fab fa-tiktok"></i><span>TikTok @dio.epep</span></div>
+    <div class="social-btn" id="sosmedIg"><i class="fab fa-instagram"></i><span>IG @dio_v4</span></div>
+    <div class="social-btn" id="sosmedYt"><i class="fab fa-youtube"></i><span>YouTube DIO VFX</span></div>
+  </div>
+
+  <!-- Tab panels -->
+  <div id="tabHome" class="tab-panel active-panel">
+    <div class="section-header"><h3>🔥Aplikasi populer</h3><div class="badge-light"></div></div>
+    <div class="apps-grid" id="homeGrid"></div>
+  </div>
+  <div id="tabApps" class="tab-panel">
+    <div class="section-header"><h3>📱 Aplikasi & Tools</h3><div class="badge-light">Mod Terbaru</div></div>
+    <div class="apps-grid" id="appsGrid"></div>
+  </div>
+  <div id="tabFilm" class="tab-panel">
+    <div class="section-header"><h3>🎬 Film & Hiburan</h3><div class="badge-light">Streaming VIP</div></div>
+    <div class="apps-grid" id="filmGrid"></div>
+  </div>
+  <div id="tabMore" class="tab-panel">
+    <div class="section-header"><h3>✨ Lainnya dari Dio</h3><div class="badge-light">Game + Tools</div></div>
+    <div class="apps-grid" id="moreGrid"></div>
+    <button class="demo-btn" id="demoIklanBtn"><i class="fas fa-grin-stars"></i> Tampilkan Welcome</button>
+  </div>
+  <div class="footer-note"><i class="fas fa-shield-alt"></i> Klik aplikasi untuk download — Klik avatar untuk ganti foto profil (PNG)</div>
+</div>
+
+<!-- Bottom navigation -->
+<div class="bottom-tab-bar">
+  <button class="tab-item active-tab" data-tab="home"><i class="fas fa-home"></i><span>Home</span></button>
+  <button class="tab-item" data-tab="apps"><i class="fas fa-th-large"></i><span>Tools</span></button>
+  <button class="tab-item" data-tab="film"><i class="fas fa-film"></i><span>editor</span></button>
+  <button class="tab-item" data-tab="more" id="lainnyaTabBtn"><i class="fas fa-ellipsis-h"></i><span>Lainnya</span></button>
+</div>
+
+<!-- Side drawer -->
+<div class="drawer-overlay" id="drawerOverlay">
+  <div class="side-drawer" id="sideDrawer">
+    <div class="drawer-header">
+      <h3><i class="fas fa-star-of-life"></i>Sosmed</h3>
+      <button class="close-drawer" id="closeDrawerBtn"><i class="fas fa-times-circle"></i></button>
+    </div>
+    <div class="drawer-menu-list">
+      <div class="drawer-item" id="drawerTiktok"><i class="fab fa-tiktok"></i> TikTok</div>
+      <div class="drawer-item" id="drawerIg"><i class="fab fa-instagram"></i> Instagram</div>
+      <div class="drawer-item" id="drawerYt"><i class="fab fa-youtube"></i> YouTube Channel</div>
+      <div class="drawer-item" id="drawerWa"><i class="fab fa-whatsapp"></i> Whatsapp</div>
+      <div class="drawer-item" id="drawerSupport"><i class="fas fa-headset"></i> Layanan Support</div>
+    </div>
+    <div style="margin-top: auto; text-align: center; padding-top: 20px; color: #aaa; font-size: 0.7rem;">
+      <i class="fas fa-download"></i> Dio Official Mod 2026
+    </div>
+  </div>
+</div>
+
+<!-- MODAL WELCOME GLASS IOS (tanpa gambar) -->
+<div id="welcomePopup" class="modal-popup">
+  <div class="modal-content">
+    <button class="modal-close" id="closePopupBtn">&times;</button>
+    <div class="modal-title">✨ WELCOME ✨</div>
+    <div class="modal-text">
+      <i class="fas fa-gem" style="font-size: 2rem; color: #ffaa66; margin-bottom: 10px; display: block;"></i>
+      Selamat datang di <strong>Dio Mod APK</strong><br>
+      Nikmati ribuan aplikasi premium gratis!
+    </div>
+    <button class="modal-btn" id="popupActionBtn"><i class="fas fa-download"></i> Mulai Download</button>
+  </div>
+</div>
+
+<div id="toastMsg" class="toast-notif">✔</div>
+
+<script>
+  // Toast tanpa localhost
+  function showToast(message, icon = "✔") {
+    const toast = document.getElementById('toastMsg');
+    toast.innerHTML = `${icon} ${message}`;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1800);
+  }
+
+  // === Ganti Avatar Dio (file PNG) ===
+  const avatarFrame = document.getElementById('avatarFrame');
+  const avatarIcon = document.getElementById('avatarIcon');
+  const avatarFileInput = document.createElement('input');
+  avatarFileInput.type = 'file';
+  avatarFileInput.accept = 'image/png';
+  avatarFileInput.style.display = 'none';
+  document.body.appendChild(avatarFileInput);
+  avatarFrame.addEventListener('click', () => avatarFileInput.click());
+  avatarFileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file && file.type === 'image/png') {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        avatarIcon.innerHTML = `<img src="${ev.target.result}" alt="Dio Avatar">`;
+        showToast('Foto profil Dio berhasil diganti (PNG)!', '🖼️');
+      };
+      reader.readAsDataURL(file);
+    } else {
+      showToast('Harap pilih file PNG', '⚠️');
+    }
+  });
+
+  // === Welcome Popup (tanpa gambar) ===
+  const welcomePopup = document.getElementById('welcomePopup');
+  const closePopupBtn = document.getElementById('closePopupBtn');
+  const popupActionBtn = document.getElementById('popupActionBtn');
+  const demoBtn = document.getElementById('demoIklanBtn');
+
+  function openWelcome() {
+    welcomePopup.classList.add('active');
+  }
+  function closeWelcome() {
+    welcomePopup.classList.remove('active');
+  }
+  closePopupBtn.addEventListener('click', closeWelcome);
+  welcomePopup.addEventListener('click', (e) => {
+    if (e.target === welcomePopup) closeWelcome();
+  });
+  popupActionBtn.addEventListener('click', () => {
+    showToast('Menuju ke koleksi APK Dio', '🚀');
+    // Bisa diarahkan ke tab Beranda atau link
+    activateTab('home'); // pindah ke tab Beranda
+    closeWelcome();
+  });
+  // Tampilkan welcome otomatis 5 detik setelah load
+  setTimeout(() => openWelcome(), 5000);
+  // Tombol di tab Lainnya
+  demoBtn.addEventListener('click', openWelcome);
+
+  // === DATABASE APK dengan gambar PNG lokal ===
+  const appsDatabase = [
+    { id:1, name:"Capcut mod apk: Edit Foto & Video", category:"home,apps", desc:"UNLOCK PREMIUM", version:"", size:"112.4 MB", rating:"⭐ 4.9", link:"https://canva.dioofficial.com/mod", badge:"HOT", imgFile:"apk1.png" },
+    { id:2, name:"Chat gpt mod apk - Asisten ai", category:"home,apps", desc:"", version:"", size:"48.1 MB", rating:"⭐ 4.2", link:"https://kinemaster.dioofficial.com/mod",imgFile:"apk2.png" },
+    { id:3, name:"Spotify Music Mod", category:"home,apps,more", desc:"Dio Premium • No Ads", version:"v8.9.18", size:"71.2 MB", rating:"⭐ 4.9", link:"https://spotify.dioofficial.com/mod",imgFile:"spotify.png" },
+    { id:4, name:"Film+ (Nonton Box Office)", category:"home,film", desc:"Streaming film & series gratis", version:"v3.2.0", size:"32.5 MB", rating:"⭐ 4.6", link:"https://filmplus.dioofficial.com/mod",imgFile:"filmplus.png" },
+    { id:5, name:"Netflix Dio Edition", category:"home,film", desc:"4K + semua device", version:"v8.45.0", size:"54.8 MB", rating:"⭐ 4.8", link:"https://netflix.dioofficial.com/mod",imgFile:"netflix.png" },
+    { id:6, name:"CapCut Pro Mod", category:"home,apps,more", desc:"AI editing, effects full", version:"v11.6.0", size:"89.3 MB", rating:"⭐ 4.7", link:"https://capcut.dioofficial.com/mod",imgFile:"capcut.png" },
+    { id:7, name:"Adobe Lightroom Mod", category:"apps,more", desc:"Preset premium unlocked", version:"v9.2.1", size:"104 MB", rating:"⭐ 4.5", link:"https://lightroom.dioofficial.com/mod",imgFile:"lightroom.png" },
+    { id:8, name:"Bilibili Anime VIP", category:"film,more", desc:"Anime subtitle Indonesia", version:"v2.58.0", size:"47.2 MB", rating:"⭐ 4.4", link:"https://bilibili.dioofficial.com/mod",imgFile:"bilibili.png" },
+    { id:9, name:"SnapTube Mod", category:"apps,more", desc:"Download video YT, FB, IG", version:"v7.25", size:"19.8 MB", rating:"⭐ 4.3", link:"https://snaptube.dioofficial.com/mod",imgFile:"snaptube.png" },
+    { id:10, name:"NBA 2K25 Mobile", category:"more,home", desc:"Game basket offline", version:"v1.2.0", size:"1.2 GB", rating:"⭐ 4.6", link:"https://nba2k.dioofficial.com/mod",imgFile:"nba2k.png" },
+    { id:11, name:"WeTV Premium", category:"film,home", desc:"Drama Asia & original series", version:"v5.9.2", size:"42.1 MB", rating:"⭐ 4.5", link:"https://wetv.dioofficial.com/mod",imgFile:"wetv.png" },
+    { id:12, name:"XRecorder (No Watermark)", category:"apps", desc:"Screen record & edit", version:"v2.4.5", size:"28 MB", rating:"⭐ 4.4", link:"https://xrecorder.dioofficial.com/mod",imgFile:"xrecorder.png" },
+    { id:13, name:"Stremio Mod + Addons", category:"film,more", desc:"Streaming film 4K", version:"v1.6.12", size:"36 MB", rating:"⭐ 4.8", link:"https://stremio.dioofficial.com/mod",imgFile:"stremio.png" },
+    { id:14, name:"Vidmate HD", category:"more,apps", desc:"Unduh video semua platform", version:"v5.098", size:"22 MB", rating:"⭐ 4.2", link:"https://vidmate.dioofficial.com/mod",imgFile:"vidmate.png" }
+  ];
+
+  function renderGrid(containerId, filterCategories) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const filtered = appsDatabase.filter(app => {
+      const cats = app.category.split(',');
+      return filterCategories.some(fc => cats.includes(fc));
+    });
+    if (filtered.length === 0) {
+      container.innerHTML = `<div style="color:white; text-align:center; padding:40px;">✨ Tidak ada aplikasi, cek tab lain ya!</div>`;
+      return;
+    }
+    let html = '';
+    filtered.forEach(app => {
+      const fallbackUrl = `https://ui-avatars.com/api/?background=ff8c42&color=fff&name=${encodeURIComponent(app.name.substring(0,2))}&size=80&rounded=false&bold=true&length=2&font-size=40`;
+      html += `
+        <a href="${app.link}" target="_blank" class="app-card">
+          <div class="app-icon"><img src="${app.imgFile}" alt="${app.name}" onerror="this.src='${fallbackUrl}'"></div>
+          <div class="app-title">${app.name} ${app.badge ? `<span class="badge-new">${app.badge}</span>` : ''}</div>
+          <div class="app-desc">${app.desc}</div>
+          <div class="rating">${app.rating}</div>
+          <div class="app-meta">
+            <span class="version">${app.version}</span>
+            <span class="size">${app.size}</span>
+          </div>
+        </a>
+      `;
+    });
+    container.innerHTML = html;
+  }
+
+  function loadAllTabs() {
+    renderGrid('homeGrid', ['home']);
+    renderGrid('appsGrid', ['apps']);
+    renderGrid('filmGrid', ['film']);
+    renderGrid('moreGrid', ['more']);
+  }
+
+  // Switch tab
+  const panels = {
+    home: document.getElementById('tabHome'),
+    apps: document.getElementById('tabApps'),
+    film: document.getElementById('tabFilm'),
+    more: document.getElementById('tabMore')
+  };
+  function activateTab(tabId) {
+    Object.values(panels).forEach(p => { if(p) p.classList.remove('active-panel'); });
+    if(panels[tabId]) panels[tabId].classList.add('active-panel');
+    document.querySelectorAll('.tab-item').forEach(btn => {
+      const val = btn.getAttribute('data-tab');
+      if(val === tabId) btn.classList.add('active-tab');
+      else btn.classList.remove('active-tab');
+    });
+  }
+  document.querySelectorAll('.tab-item').forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      const tabVal = btn.getAttribute('data-tab');
+      if(tabVal === 'home') activateTab('home');
+      else if(tabVal === 'apps') activateTab('apps');
+      else if(tabVal === 'film') activateTab('film');
+      else if(tabVal === 'more') activateTab('more');
+    });
+  });
+
+  // Side drawer
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const sideDrawer = document.getElementById('sideDrawer');
+  const closeDrawerBtn = document.getElementById('closeDrawerBtn');
+  const lainnyaTab = document.getElementById('lainnyaTabBtn');
+  function openDrawer() {
+    drawerOverlay.classList.add('open');
+    sideDrawer.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeDrawer() {
+    drawerOverlay.classList.remove('open');
+    sideDrawer.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  lainnyaTab.addEventListener('click', (e) => {
+    e.preventDefault();
+    openDrawer();
+    activateTab('more');
+  });
+  drawerOverlay.addEventListener('click', (e) => { if(e.target === drawerOverlay) closeDrawer(); });
+  closeDrawerBtn.addEventListener('click', closeDrawer);
+
+  // Fungsi buka link + toast
+  function openLink(url, message, icon = "🔗") {
+    showToast(message, icon);
+    setTimeout(() => window.open(url, '_blank'), 200);
+  }
+  document.getElementById('sosmedTiktok').addEventListener('click', () => openLink('https://www.tiktok.com/@dio.epep', 'Membuka TikTok @dio.epep', '📱'));
+  document.getElementById('sosmedIg').addEventListener('click', () => openLink('https://www.instagram.com/dio_v4', 'Membuka Instagram @dio_v4', '📸'));
+  document.getElementById('sosmedYt').addEventListener('click', () => openLink('https://www.youtube.com/@DIOVFX', 'Membuka YouTube DIO VFX', '🎬'));
+  document.getElementById('drawerTiktok').addEventListener('click', () => { openLink('https://www.tiktok.com/@dio.epep', 'TikTok Dio Official', '🎵'); closeDrawer(); });
+  document.getElementById('drawerIg').addEventListener('click', () => { openLink('https://www.instagram.com/dio_v4', 'Instagram Dio', '📷'); closeDrawer(); });
+  document.getElementById('drawerYt').addEventListener('click', () => { openLink('https://www.youtube.com/@DIOVFX', 'YouTube Dio VFX', '📺'); closeDrawer(); });
+  document.getElementById('drawerWa').addEventListener('click', () => { openLink('https://t.me/dioofficial', 'Grup Telegram Dio', '💬'); closeDrawer(); });
+  document.getElementById('drawerSupport').addEventListener('click', () => { openLink('https://t.me/diosupport', 'Layanan Support Dio', '🎧'); closeDrawer(); });
+
+  loadAllTabs();
+</script>
+</body>
+</html>
